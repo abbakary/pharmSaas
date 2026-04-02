@@ -16,12 +16,14 @@ import { Badge } from '@/components/ui/badge';
 import { useSidebar } from '@/components/ui/sidebar';
 
 interface AdminHeaderProps {
+  title?: string;
   pharmacyName?: string;
   userName?: string;
   alertCount?: number;
 }
 
 export function AdminHeader({
+  title,
   pharmacyName = 'HealthFirst Pharmacy',
   userName = 'Sarah Manager',
   alertCount = 5,
@@ -40,7 +42,9 @@ export function AdminHeader({
           <Menu className="h-5 w-5" />
         </Button>
         <div className="hidden md:flex md:items-center md:gap-2">
-          <span className="text-lg font-semibold text-primary">{pharmacyName}</span>
+          <span className="text-lg font-semibold text-primary">
+            {title || pharmacyName}
+          </span>
         </div>
       </div>
 
